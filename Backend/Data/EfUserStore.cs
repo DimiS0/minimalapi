@@ -20,4 +20,9 @@ public class EfUserStore(UserManager<User> userManager, SignInManager<User> sign
         var result = await signInManager.PasswordSignInAsync(email, password, false,false);
         return result.Succeeded;
     }
+
+    public async Task SignOutAsync()
+    {
+        await signInManager.SignOutAsync();
+    }
 } 

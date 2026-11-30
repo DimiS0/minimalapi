@@ -6,6 +6,8 @@ public static class UserEndpoints
 
         user.MapUserSignInEndpoint();
         user.MapUserLogInEndpoint();
+        user.MapUserMeEndpoint();
+        user.MapUserSignOutEndpoint();
 
 
         return user;
