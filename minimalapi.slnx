@@ -1,5 +1,5 @@
 <Solution>
-<Folder name = "/Frontend/">
+<Folder Name = "/Frontend/">
  <File Path="Frontend/package.json" />
   <File Path="Frontend/vite.config.js" />
 </Folder>
