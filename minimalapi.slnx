@@ -1,4 +1,8 @@
 <Solution>
-  <Project Path="minimalapi.csproj" />
-  <Project Path="minimalapi.Tests/minimalapi.Tests.csproj" />
+<Folder name = "/Frontend/">
+ <File Path="Frontend/package.json" />
+  <File Path="Frontend/vite.config.js" />
+</Folder>
+  <Project Path="Backend/minimalapi.csproj" />
+  <Project Path="Backend/minimalapi.Tests/minimalapi.Tests.csproj" />
 </Solution>
