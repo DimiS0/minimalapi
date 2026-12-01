@@ -1,5 +1,5 @@
 import "../Pages/style.css"
-import "../Pages/index"
+import ChessKaart from "./Chesskaart"
 
 export default function Homepage() {
   return (
@@ -59,7 +59,11 @@ export default function Homepage() {
         </div>
       </section>
 
-      <div className="api-section" id="api-section"></div>
+       <div className="api-section">
+        <h2>Outside of coding</h2>
+        <p>My chess stats</p>
+        <ChessKaart />
+      </div>
     </>
   );
 }
