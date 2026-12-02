@@ -17,8 +17,8 @@ export default function LoginPopup({ knop, actie, onSucces }) {
       await actie(email, wachtwoord); 
       setOpen(false);
       onSucces();
-    } catch {
-      setFout(`${knop} mislukt.`);
+    } catch(fout) {
+      setFout(fout.message);
     }
   }
 
@@ -31,7 +31,7 @@ export default function LoginPopup({ knop, actie, onSucces }) {
           <input type="email" placeholder="E-mail" value={email}
             onChange={(event) => setEmail(event.target.value)} required />
           <input type="password" placeholder="Wachtwoord" value={wachtwoord}
-            onChange={(event) => setWachtwoord(event.target.value)} required />
+            onChange={(event) => setWachtwoord(event.target.value)} minLength={8} required />
 
           {fout && <p role="alert">{fout}</p>}
 
