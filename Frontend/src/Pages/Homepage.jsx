@@ -1,5 +1,5 @@
 import "../Pages/style.css"
-import ChessKaart from "./Chesskaart"
+import ChessKaart from "../Componenten/Chesskaart"
 
 export default function Homepage() {
   return (

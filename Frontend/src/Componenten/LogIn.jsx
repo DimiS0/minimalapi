@@ -1,0 +1,43 @@
+import { useState } from "react";
+
+
+export default function LoginPopup({ knop, actie, onSucces }) {
+  const [open, setOpen] = useState(false); // formulier open of dicht
+  const [email, setEmail] = useState("");
+  const [wachtwoord, setWachtwoord] = useState("");
+  const [fout, setFout] = useState("");
+
+  async function verstuur(event) {
+
+    event.preventDefault(); 
+    setFout("");
+
+    try {
+     // registreer of logIn
+      await actie(email, wachtwoord); 
+      setOpen(false);
+      onSucces();
+    } catch {
+      setFout(`${knop} mislukt.`);
+    }
+  }
+
+  return (
+    <span className="login-wrapper">
+      <button onClick={() => setOpen(!open)}>{knop}</button>
+
+      {open && (
+        <form className="login-popup" onSubmit={verstuur}>
+          <input type="email" placeholder="E-mail" value={email}
+            onChange={(event) => setEmail(event.target.value)} required />
+          <input type="password" placeholder="Wachtwoord" value={wachtwoord}
+            onChange={(event) => setWachtwoord(event.target.value)} required />
+
+          {fout && <p role="alert">{fout}</p>}
+
+          <button type="submit">{knop}</button>
+        </form>
+      )}
+    </span>
+  );
+}

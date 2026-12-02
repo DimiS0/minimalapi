@@ -14,9 +14,9 @@ export default function ChessKaart() {
   const [userData, setUserData] = useState(null);
   const [userStat, setUserStat] = useState(null);
 
+
   useEffect(() => {
     async function laad() {
-      // beide fetches tegelijk
       const [user, stat] = await Promise.all([fetchChessUser(), fetchChessStat()]);
       setUserData(user);
       setUserStat(stat);
@@ -24,7 +24,6 @@ export default function ChessKaart() {
     laad();
   }, []);
 
-  // wachten tot de data er is, anders crasht userData.avatar
   if (!userData || !userStat) return <p>Loading...</p>;
 
   return (

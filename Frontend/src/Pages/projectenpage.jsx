@@ -1,35 +1,22 @@
-import { useState } from 'react'
-import ProjectKaart from "../Pages/projectkaart"
+import { useState, useEffect } from 'react'
+import ProjectKaart from "../Componenten/projectkaart"
 import "../Pages/style2.css"
+import {haalProjectenOp} from "../api/client.js"
 
-const projecten = [
-    {
-    titel: "Hotel simulator",
-    beschrijving: "simulating a real life hotel with events",
-    afbeelding: "image.png",
-    alt: "Een screenshot van een 2d hotel layout met gasten en schoonmakers in beeld",
-    link: "https://github.com/DimiS0/Hotel-simulatie---groep-7-",
-    kaartKlasse: "project-card1",
-    imageKlasse: "project-image",
-    descKlasse: "project-description",
-    tag: "C"
-},
-{
-     titel: "Recycling app",
-    beschrijving: "an application for our trashcan that scans plastic with an API and opens it, if its correct",
-    afbeelding: "image2.png",
-    alt: "Een screenshot van een log-in scherm van een prullen bak project",
-    link: "https://github.com/DimiS0/Coderen3",
-    kaartKlasse: "project-card2",
-    imageKlasse: "project-image2",
-    descKlasse: "project-description2",
-    tag: "Java"
-}];
 
 export default function Projectenpage() {
 
+    const [projecten, setprojecten] = useState([]);
     const [filter, setFilter] = useState(null);
+    const [fout, setFout] = useState(false);
     const zichtbaar = filter? projecten.filter((project) => project.tag === filter): projecten;
+
+    useEffect(() => {
+        const controller = new AbortController();
+        haalProjectenOp(controller.signal).then(setprojecten).catch((error) => { if (error.name !== "AbortError") setFout(true); 
+    });
+    return () => controller.abort();
+},[]);
 
     return (
 <>
@@ -47,7 +34,7 @@ export default function Projectenpage() {
 
         <section className = "project-card-grid" id="project-card-grid"> 
         {zichtbaar.map((project) => (
-            <ProjectKaart key ={project.titel} project = {project} />
+            <ProjectKaart key ={project.id} project = {project} />
         ))}
         </section>
 </main>
