@@ -28,12 +28,15 @@ export default function LoginPopup({ knop, actie, onSucces }) {
 
       {open && (
         <form className="login-popup" onSubmit={verstuur}>
-          <input type="email" placeholder="E-mail" value={email}
+          <label htmlFor={`email-${knop}`}>E-mail</label>
+          <input id={`email-${knop}`} type="email" placeholder="E-mail" value={email}
             onChange={(event) => setEmail(event.target.value)} required />
-          <input type="password" placeholder="Wachtwoord" value={wachtwoord}
+
+          <label htmlFor={`wachtwoord-${knop}`}>Wachtwoord</label>
+          <input id={`wachtwoord-${knop}`} type="password" placeholder="Wachtwoord" value={wachtwoord}
             onChange={(event) => setWachtwoord(event.target.value)} minLength={8} required />
 
-          {fout && <p role="alert">{fout}</p>}
+          {fout && <p role="alert" className="Alert">{fout}</p>}
 
           <button type="submit">{knop}</button>
         </form>
