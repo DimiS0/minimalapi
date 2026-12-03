@@ -9,14 +9,15 @@ export default function Projectenpage() {
 
     const [projecten, setprojecten] = useState([]);
     const [filter, setFilter] = useState(null);
+    const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState(false);
-    const zichtbaar = filter? projecten.filter((project) => project.tag === filter): projecten;
+    const zichtbaar = filter? projecten.filter((project) => (project.tag || "").toLocaleLowerCase() ===filter.toLocaleLowerCase()): projecten;
     const {isAdmin} = useAuth();
 
     useEffect(() => {
         const controller = new AbortController();
         haalProjectenOp(controller.signal).then(setprojecten).catch((error) => { if (error.name !== "AbortError") setFout(true); 
-    });
+    }).finally(() => setLaden(false));;
     return () => controller.abort();
 },[]);
 
@@ -28,6 +29,29 @@ async function opslaan(project) {
 async function verwijder(id) {
     await verwijderProject(id); 
     setprojecten((huidig) => huidig.filter((p) => p.id !== id));
+}
+
+function toonProjecten() {
+  if (laden) {
+    return <p>Projecten laden...</p>;
+  }
+
+  if (fout) {
+    return <p>Er ging iets mis bij het ophalen van de projecten.</p>;
+  }
+
+  if (zichtbaar.length === 0) {
+    return <p>Er zijn geen projecten.</p>;
+  }
+
+  return zichtbaar.map((project) => (
+    <ProjectKaart
+      key={project.id}
+      project={project}
+      onOpslaan={opslaan}
+      onVerwijder={verwijder}
+    />
+  ));
 }
 
     return (
@@ -47,8 +71,7 @@ async function verwijder(id) {
         </section>
 
         <section className="project-card-grid" id="project-card-grid">
-        {zichtbaar.map((project) => (<ProjectKaart key={project.id} project={project} onOpslaan={opslaan} onVerwijder={verwijder} />
-             ))}
+        {toonProjecten()}
         </section>
 </main>
 </>

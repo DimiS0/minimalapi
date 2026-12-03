@@ -245,6 +245,7 @@ main p {
 }
 
 .bewerk-dialog {
+  font-family: 'segoe ui', sans-serif;
   position: relative;      
   width: min(480px, 90%);
   padding: 24px;
