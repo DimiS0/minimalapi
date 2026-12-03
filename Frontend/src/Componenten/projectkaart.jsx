@@ -1,4 +1,7 @@
+import { useAuth } from "../me/Authcontext";
+
 export default function ProjectKaart({ project }) {
+  const {isAdmin} = useAuth();
     return (
        <>
         <article className = "project-card1">
@@ -7,6 +10,7 @@ export default function ProjectKaart({ project }) {
              </div>
 
             <div className = "project-description">
+            {isAdmin? (<button type="button" className="BewerkenButton" onClick={() =>{}}>⋮</button>): null}
             <h3>{project.title}</h3>
             <p>{project.beschrijving}</p>
             <a href = {project.projectLink}><strong>View project</strong></a>

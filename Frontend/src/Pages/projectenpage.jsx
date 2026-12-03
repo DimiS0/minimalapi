@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ProjectKaart from "../Componenten/projectkaart"
 import "../Pages/style2.css"
 import {haalProjectenOp} from "../api/client.js"
+import { useAuth } from '../me/Authcontext.jsx';
 
 
 export default function Projectenpage() {
@@ -10,6 +11,7 @@ export default function Projectenpage() {
     const [filter, setFilter] = useState(null);
     const [fout, setFout] = useState(false);
     const zichtbaar = filter? projecten.filter((project) => project.tag === filter): projecten;
+    const {isAdmin} = useAuth();
 
     useEffect(() => {
         const controller = new AbortController();
@@ -29,6 +31,8 @@ export default function Projectenpage() {
         <button className="button" onClick={() => setFilter(null)}>Toon alles</button>
         <button className="button" onClick={() => setFilter("Java")}>Filter op Java</button>
         <button className="button" onClick={() => setFilter("C")}>Filter op C</button>
+        
+        {isAdmin ? (<button className="AdminButton" onClick={() => {}}>Nieuw project</button>) : null}
 
         </section>
 

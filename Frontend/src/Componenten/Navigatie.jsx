@@ -1,24 +1,19 @@
-import { useState, useEffect } from "react";
 import { NavLink } from "react-router"
 import LoginPopup from "./LogIn"
 import "../Pages/navigatie.css"
 import "../Pages/style.css"
-import { registreer, logIn, logUit, haalMeOp } from "../api/client.js";
+import { registreer, logIn, logUit } from "../api/client.js";
+import { useAuth } from "../me/Authcontext.jsx";
 
 export default function Navigatie() {
-    const [ingelogd, setIngelogd] = useState(false);
-
-    function laadMe() {
-        haalMeOp()
-            .then((me) => setIngelogd(me.isAuthenticated))
-            .catch(() => setIngelogd(false));
-    }
-
-    useEffect(() => { laadMe(); }, []); 
+    const {ingelogd, setIngelogd} = useAuth();
+    const {setAdmin} = useAuth();
+    const {verversAuth} = useAuth();
 
     async function uitloggen() {
         await logUit();
         setIngelogd(false);
+        setAdmin(false);
     }
 
     return (
@@ -33,8 +28,8 @@ export default function Navigatie() {
                         <button onClick={uitloggen}>Uitloggen</button>
                     ) : (
                         <>
-                            <LoginPopup knop="Registreren" actie={registreer} onSucces={laadMe} />
-                            <LoginPopup knop="Inloggen" actie={logIn} onSucces={laadMe} />
+                            <LoginPopup knop="Registreren" actie={registreer} onSucces={verversAuth} />
+                            <LoginPopup knop="Inloggen" actie={logIn} onSucces={verversAuth} />
                         </>
                     )}
                 </li>

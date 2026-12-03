@@ -130,6 +130,35 @@ main p {
  overflow: hidden;
 }
 
+.BewerkenButton{
+  margin-top: 5px;
+  margin-right: 7px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(203px);
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  border-radius: 100px;
+  border: 1px solid #32ffb7;
+  color: #FFF;
+  background-color: rgb(32, 28, 28);
+  cursor: pointer;
+}
+.BewerkenButton:hover{
+  background-color: #32ffb7;
+}
+
+.bewerken-popup {
+  z-index: 10;
+  position: absolute;
+  right: 0px;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+}
 .project-image{
     height: 160px;
     width: 100%;
@@ -171,65 +200,6 @@ main p {
 }
 
 .project-description p {
-    margin: 0;
-    color: #b4b7b8;
-    font-size: 19px;
-    line-height: 1.1;
-    margin-bottom: 10px;
-}
-
-.project-card2{
-     width: 250px;
-    min-height: 350px;
-  background-color: #050706;
- border: 1px solid #32ffb7;
-display: flex;
-flex-direction: column;
- border-radius: 14px;
- overflow: hidden;
-}
-
-.project-image2{
-    height: 160px;
-    width: 100%;
-    overflow: hidden;
-    background-color: #002b20;
-    border-radius: 0px;
-}
-
-.project-image2 img{
-
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.project-description2{
-      display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 0 16px 20px;
-    
-}
-
-.project-description2 h3{
-    margin:4px 0 10px;
-    font-size: 28px;
-    margin-bottom: 20px;
-
-}
-.project-description2 a{
-    color: #ffffff;
-    text-decoration: none;
-    margin-top: auto;
-}
-
-.project-description2 a:hover{
-    color: #32ffb7;
-}
-
-.project-description2 p {
     margin: 0;
     color: #b4b7b8;
     font-size: 19px;
