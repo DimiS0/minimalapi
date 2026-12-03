@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import ProjectKaart from "../Componenten/projectkaart"
 import "../Pages/style2.css"
-import {haalProjectenOp} from "../api/client.js"
+import { haalProjectenOp, wijzigProject, verwijderProject } from "../api/client.js"
 import { useAuth } from '../me/Authcontext.jsx';
 
 
@@ -20,6 +20,16 @@ export default function Projectenpage() {
     return () => controller.abort();
 },[]);
 
+async function opslaan(project) {
+    await wijzigProject(project.id, project); 
+    setprojecten((huidig) => huidig.map((p) => (p.id === project.id ? project : p)));
+}
+
+async function verwijder(id) {
+    await verwijderProject(id); 
+    setprojecten((huidig) => huidig.filter((p) => p.id !== id));
+}
+
     return (
 <>
 <main>
@@ -36,10 +46,9 @@ export default function Projectenpage() {
 
         </section>
 
-        <section className = "project-card-grid" id="project-card-grid"> 
-        {zichtbaar.map((project) => (
-            <ProjectKaart key ={project.id} project = {project} />
-        ))}
+        <section className="project-card-grid" id="project-card-grid">
+        {zichtbaar.map((project) => (<ProjectKaart key={project.id} project={project} onOpslaan={opslaan} onVerwijder={verwijder} />
+             ))}
         </section>
 </main>
 </>

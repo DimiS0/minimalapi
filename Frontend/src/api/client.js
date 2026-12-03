@@ -42,3 +42,15 @@ export async function haalMeOp(signal) {
 export async function logUit() {
   await apiRequest("/auth/logout", { method: "POST" });
 }
+
+export async function wijzigProject(id, project) {
+  await apiRequest(`/projects/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(project),
+  });
+}
+
+export async function verwijderProject(id) {
+  await apiRequest(`/projects/${id}`, { method: "DELETE" });
+}

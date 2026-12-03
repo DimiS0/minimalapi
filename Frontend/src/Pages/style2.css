@@ -70,7 +70,7 @@ main p {
     grid-template-columns: 250px 250px;
     gap: 24px;
     justify-content: center;
-    align-items: start;
+    align-items: stretch;
     margin-top: 30px;
 }
 .project-card-grid:has(> :only-child){
@@ -130,14 +130,19 @@ main p {
  overflow: hidden;
 }
 
+.bewerken-wrapper {
+  position: relative;
+  align-self: flex-end;
+  margin: 5px 7px 0 0;
+  height: 25px;   
+ transform: translateX(15px);
+}
+
 .BewerkenButton{
-  margin-top: 5px;
-  margin-right: 7px;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateX(203px);
   z-index: 2;
   width: 25px;
   height: 25px;
@@ -151,13 +156,45 @@ main p {
   background-color: #32ffb7;
 }
 
-.bewerken-popup {
+.setting-popup {
   z-index: 10;
   position: absolute;
   right: 0px;
-  top: 40px;
+  top: 35px;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  width: 80px;
+  height: 70px;
+  padding: 0;
+  background-color: #161414;
+  border: 1px solid #242c29;
+  border-radius: 2px;
+  color: #FFF;
+}
+
+.setting-popup button {
+  width: 100%;
+  padding: 10px 12px;
+  background: none;         
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  cursor: pointer;
+}
+.setting-popup button + button {
+  border-top: 2px solid #242c29;   
+}
+
+.setting-popup button:hover {
+  background-color: rgba(50, 255, 183, 0.15);
+}
+
+.setting-popup .deleteButton:hover{
+  background-color: rgba(247, 96, 96, 0.207);
+  color: #FFF;
 }
 .project-image{
     height: 160px;
@@ -205,4 +242,46 @@ main p {
     font-size: 19px;
     line-height: 1.1;
     margin-bottom: 10px;
+}
+
+.bewerk-dialog {
+  position: relative;      
+  width: min(480px, 90%);
+  padding: 24px;
+  background-color: #161414;
+  color: #ffffff;
+  border-radius: 24px;
+  border-color: #002b20;
+}
+
+.bewerk-dialog form {
+  display: flex;
+  flex-direction: column;   
+  gap: 12px;
+}
+
+.bewerk-dialog label {
+  display: flex;
+  flex-direction: column;   
+  text-align: left;
+}
+
+.bewerk-dialog input,
+.bewerk-dialog textarea{   
+  font-size: 20px;
+  color: #000000;
+}
+
+.bewerk-dialog .sluit-knop {
+  font-size: 30px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #ff2323f5;
+}
+
+.bewerk-dialog .alert{
+  color: #ff0000;
 }
