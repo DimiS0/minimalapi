@@ -1,1 +1,1 @@
-public record GetProjectsResponse(int Id, string Title, string Beschrijving, string Afbeedling, string alt,string ProjectLink,string  Tag, DateTime Datum);
+public record GetProjectsResponse(int Id, string Title, string Beschrijving, string Afbeedling, string alt,string ProjectLink,string  Tag, DateOnly? Datum);

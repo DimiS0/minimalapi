@@ -54,3 +54,9 @@ export async function wijzigProject(id, project) {
 export async function verwijderProject(id) {
   await apiRequest(`/projects/${id}`, { method: "DELETE" });
 }
+
+export async function maakNieuwProject(project){
+  const response = await apiRequest("/projects", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(project),
+  })
+  return response.json();
+}

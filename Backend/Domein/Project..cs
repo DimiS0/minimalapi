@@ -8,5 +8,5 @@ public class Project
     public string Alt { get; set; } = "";
     public string ProjectLink { get; set; } = "";
     public string  Tag { get; set; } = "";
-    public DateTime Datum { get; set; }
+    public DateOnly? Datum { get; set; }
 }

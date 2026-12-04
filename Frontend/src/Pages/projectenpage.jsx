@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import ProjectKaart from "../Componenten/projectkaart"
+import NieuwProject from "../Componenten/nieuwProject"
 import "../Pages/style2.css"
-import { haalProjectenOp, wijzigProject, verwijderProject } from "../api/client.js"
+import { haalProjectenOp, wijzigProject, verwijderProject, maakNieuwProject} from "../api/client.js"
 import { useAuth } from '../me/Authcontext.jsx';
 
 
 export default function Projectenpage() {
 
     const [projecten, setprojecten] = useState([]);
+    const [open, setOpen] = useState(false);
     const [filter, setFilter] = useState(null);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState(false);
@@ -29,6 +31,12 @@ async function opslaan(project) {
 async function verwijder(id) {
     await verwijderProject(id); 
     setprojecten((huidig) => huidig.filter((p) => p.id !== id));
+}
+
+async function maakProject(project) {
+  const nieuw = await maakNieuwProject(project); 
+
+  setprojecten((huidig) => [...huidig, nieuw]);
 }
 
 function toonProjecten() {
@@ -66,7 +74,9 @@ function toonProjecten() {
         <button className="button" onClick={() => setFilter("Java")}>Filter op Java</button>
         <button className="button" onClick={() => setFilter("C")}>Filter op C</button>
         
-        {isAdmin ? (<button className="AdminButton" onClick={() => {}}>Nieuw project</button>) : null}
+        {isAdmin ? (<button className="AdminButton" onClick={() => { setOpen(!open)}}>Nieuw project</button>) : null}
+
+        {open && (<NieuwProject projectMaken= {maakProject} onClose= {() => setOpen(false) }/>)}
 
         </section>
 

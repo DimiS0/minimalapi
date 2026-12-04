@@ -30,7 +30,7 @@ export default function Dialoog({ project, onOpslaan, onClose }) {
       <button type="button" className="sluit-knop" onClick={onClose} aria-label="Sluiten">X</button>
       <h2>Project bewerken</h2>
 
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className="aanmakenformulier">
         <label>Titel
           <input name="title" value={form.title} onChange={verander} required />
         </label>
@@ -56,13 +56,12 @@ export default function Dialoog({ project, onOpslaan, onClose }) {
         </label>
 
         <label>Datum
-          <input name="datum" type="date" value={form.datum} onChange={verander} required />
+          <input name="datum" type="date" value={form.datum} onChange={verander}/>
         </label>
 
         {fout && <p role="alert" className="alert">{fout}</p>}
 
         <button type="submit">Opslaan</button>
-        <button type="button" onClick={onClose}>Annuleren</button>
       </form>
     </dialog>
   );

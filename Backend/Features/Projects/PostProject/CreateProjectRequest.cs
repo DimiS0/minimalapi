@@ -27,5 +27,5 @@ public class CreateProjectRequest
     [StringLength(30)]
     public string Tag { get; set; }
 
-       public DateTime Datum { get; set; }
+       public DateOnly Datum { get; set; }
 }

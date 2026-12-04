@@ -202,8 +202,8 @@ namespace minimalapi.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("Datum")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("Datum")
+                        .HasColumnType("date");
 
                     b.Property<string>("ProjectLink")
                         .IsRequired()

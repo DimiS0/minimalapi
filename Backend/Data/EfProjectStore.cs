@@ -15,7 +15,7 @@ public class EfProjectStore : IProjectStore
     {
         return await _db.Projects.FirstOrDefaultAsync(movie => movie.Id == id);
     }
-    public async Task<Project> AddAsync(string title, string beschrijving, string afbeedling, string alt,string link,string  tag, DateTime datum)
+    public async Task<Project> AddAsync(string title, string beschrijving, string afbeedling, string alt,string link,string  tag, DateOnly? datum)
     {
         var newProject = new Project
         {
@@ -46,7 +46,7 @@ public class EfProjectStore : IProjectStore
         await _db.SaveChangesAsync();
         return true;
     }
-    public async Task <bool> UpdateAsync(int id, string title, string beschrijving, string afbeedling, string alt,string link,string  tag, DateTime datum)
+    public async Task <bool> UpdateAsync(int id, string title, string beschrijving, string afbeedling, string alt,string link,string  tag, DateOnly? datum)
     {
         var project = await _db.Projects.FirstOrDefaultAsync(movie => movie.Id == id);
 
