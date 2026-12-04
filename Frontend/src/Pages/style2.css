@@ -57,11 +57,13 @@ main {
 
 main h1 {
   margin: 0 0 16px;
+  font-family: "Times New Roman", serif;
 }
 
 main p {
   margin: 0;
   font-size: 20px;
+  font-family: "Times New Roman", serif;
 }
 
 .project-card-grid{
@@ -72,6 +74,7 @@ main p {
     justify-content: center;
     align-items: stretch;
     margin-top: 30px;
+    font-family: "Times New Roman", serif;
 }
 .project-card-grid:has(> :only-child){
   grid-template-columns: 250px;

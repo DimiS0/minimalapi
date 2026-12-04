@@ -1,6 +1,6 @@
 import { useAuth } from "../me/Authcontext";
 import { useState } from "react";
-import Blogsettings from "./blogsettings";
+import Blogsettings from "./projectsettings";
 import Dialoog from "./dialoog";
 
 export default function ProjectKaart({ project, onOpslaan, onVerwijder }) {

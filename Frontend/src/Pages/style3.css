@@ -114,6 +114,7 @@ font-size: 20px;
     color: #fff;
     font-size: 28px;
     margin: 0 0 6px;
+    font-family: "Times New Roman", serif;
 
 }
 
@@ -121,6 +122,7 @@ font-size: 20px;
     color: #b8abab;
     font-size: 20px;
     margin: 0;
+    font-family: "Times New Roman", serif;
 }
 
 .divide-section {
@@ -130,9 +132,17 @@ font-size: 20px;
  background-color: #32ffb7;
 }
 
-.article-content1 a{
-    align-self: flex-end;
+.adminpaneel{
+    width: 100%;
     margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.adminpaneel a{
+    margin-left: auto;
+    align-self: flex-end;
     color: #fff;
     text-decoration: none;
 }

@@ -60,3 +60,17 @@ export async function maakNieuwProject(project){
   })
   return response.json();
 }
+
+export async function VerwijderBlog(id){
+  await apiRequest(`/Blogs/${id}`,{method: "DELETE"})
+}
+
+export async function WijzigBlog (id, blog){
+  await apiRequest(`/Blogs/${id }`, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(blog)})
+}
+
+export async function maakBlogAan(blog){
+  const response = await apiRequest('/Blogs', {method: "POST", headers:{"Content-Type": "application/json"}, body: JSON.stringify(blog)
+})
+return response.json();
+}
