@@ -10,7 +10,7 @@ export default function BlogPage(){
     const[blogs,setBlogs] = useState([]);
     const[fout,setFout] = useState(false);
     const[open,setOpen] = useState(false);
-    const isAdmin = useAuth();
+    const {isAdmin} = useAuth();
     const gesorteerdeBlogs = [...blogs].sort((a,b) => new Date(b.datum) - new Date(a.datum));
 
     useEffect(() => {
@@ -33,27 +33,14 @@ export default function BlogPage(){
 
             async function updateBlog(nieuweBlog){
             setFout("");
-
-            try { 
             await WijzigBlog(nieuweBlog.id, nieuweBlog);
             setBlogs((oudeBlogs) => oudeBlogs.map((b) => (b.id === nieuweBlog.id ? nieuweBlog : b)))
-            }
-
-            catch(error) {
-            setFout("Verwijderen mislukt.")
-            }
         }
 
         async function maakBlog(nieuweBlog){
-            setFout("");
-
-            try {
-           const nieuw = await maakBlogAan(nieuweBlog);
-           setBlogs((huidigeblogs) => [...huidigeblogs, nieuw]);
-                
-            } catch (error) {
-                setFout("blog aanmaken mislukt" + error.message);
-            }
+        setFout("");
+        const nieuw = await maakBlogAan(nieuweBlog);
+        setBlogs((huidigeblogs) => [...huidigeblogs, nieuw]);
         }
 
 
