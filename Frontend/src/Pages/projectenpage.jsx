@@ -45,7 +45,7 @@ function toonProjecten() {
   }
 
   if (fout) {
-    return <p>Er ging iets mis bij het ophalen van de projecten.</p>;
+    return <p className='Alert'>Er ging iets mis bij het ophalen van de projecten.</p>;
   }
 
   if (zichtbaar.length === 0) {

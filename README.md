@@ -18,11 +18,24 @@ Controleer je versie met `dotnet --version`
    De migraties maken de database en de tabellen aan.
 
 ## Applicatie starten en sluiten
-1. Voer in de projectmap uit:
+1. Voer in de projectmap uit in de backend folder:
 
-       dotnet run
+      # Terminal 1
+      cd .\Backend
+      dotnet run
 
 2. Als je klaar bent kun je de aplicatie stoppen door in de terminal `ctrl c`
+
+## React
+
+Start React in een tweede terminal:
+
+      # Terminal 2
+      cd .\Frontend
+      npm ci
+      npm run dev
+
+Vite start React lokaal als ontwikkelserver. Vite stuurt verzoeken naar /projects, /Blogs en /auth door naar de API op http://localhost:5041. Daardoor kan React lokaal met de backend communiceren.
 
 ## Endpoints testen
 
@@ -30,9 +43,80 @@ de endpoints kan je via de file minimalapi.http testen dit is handmatig en dan m
 
 - Open in je browser de URL die in de terminal staat, met `/swagger` erachter, bijvoorbeeld voor mij stond er in de terminal http://localhost:5041 dus wordt het `http://localhost:5041/swagger`. Daar kun je alle endpoints makkelijk testen.
 
-## seeder wachtwoord veranderen
+## seeder wachtwoord veranderen voor admin
+ maakt de rollen Gast en Admin. nieuwe registraties krijgen Gast. de Admin wordt alleen aangemaakt als Seed:AdminPassword is ingesteld.
+
 1. : 
  dotnet user-secrets init
 
 2. :
 dotnet user-secrets set "Seed:AdminPassword" "<eigen wachtwoord>"
+
+## Lokaal starten met Docker Compose
+
+Vereist: Docker Desktop.
+
+1. Maak in de hoofdmap van de repository een `.env`-bestand op basis van `.env.example`.
+2. Vul in `.env` sterke **lokale** wachtwoorden in. Commit dit bestand niet.
+3. Start de applicatie vanuit de hoofdmap:
+
+   ```powershell
+   docker compose up --build -d
+   ```
+
+4. Open (http://localhost:8080).
+
+De API voert bij het opstarten de database-migraties uit. De databasegegevens worden lokaal bewaard in het Docke volume `dbdata`.
+
+Stop de containers zonder de databasegegevens te verwijderen:
+
+```powershell
+docker compose down
+```
+
+Na wijzigingen aan de frontend of API kun je die containers opnieuw bouwen:
+
+```powershell
+docker compose up --build -d api web
+```
+wil je ook databasevolume verwijderen?.
+`docker compose down -v` 
+
+## Handmatig publiceren naar Azure
+
+De ci-cd controleert en bouwt de applicatie, maar publiceert niet automatisch naar Azure. Met onderstaande stappen publiceer je handmatig. Je hebt Docker, Azure CLI en voldoende rechten nodig.
+
+Voer dit uit in PowerShell vanuit de hoofdmap van de repository. Commit eerst de versie die je wilt publiceren; de tag verwijst naar die commit.
+
+Vul je eigen resourcegroepnaam in:
+
+```powershell
+$resourceGroup = "minimalapi-resourcegroup"
+$tag = (git rev-parse --short HEAD).Trim()
+```
+
+Log in en meld Docker aan bij Azure Container Registry:
+
+```powershell
+az login
+az acr login --name minimalapidimi
+```
+
+Bouw en publiceer de API- en frontend-images:
+
+```powershell
+docker build -t minimalapidimi.azurecr.io/minimalapi-api:$tag .\Backend
+docker push minimalapidimi.azurecr.io/minimalapi-api:$tag
+
+docker build -t minimalapidimi.azurecr.io/minimalapi-web:$tag .\Frontend
+docker push minimalapidimi.azurecr.io/minimalapi-web:$tag
+```
+
+Werk daarna de twee Azure Container Apps bij naar die images:
+
+```powershell
+az containerapp update --name minimalapi-api --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-api:$tag
+az containerapp update --name minimalapi-web --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-web:$tag
+```
+
+De tag is gebaseerd op de Git commit, zodat je kunt terugvinden welke versie je hebt gepubliceerd. database staat los van de containers.
