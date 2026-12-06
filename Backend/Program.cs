@@ -59,7 +59,13 @@ app.MapUserEndpoints();
 //nodig voor lege docker bd
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<ProjectDb>().Database.Migrate();
+    var db = scope.ServiceProvider.GetRequiredService<ProjectDb>();
+
+    //geen migraties voor 
+    if (db.Database.IsRelational())
+    {
+        db.Database.Migrate();
+    }
 }
 
  await DbSeeder.Seeder(app.Services);
