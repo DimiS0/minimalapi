@@ -1,0 +1,32 @@
+.login-wrapper { 
+    position: relative; 
+}
+.login-wrapper button { 
+    color: #32ffb7;
+    background: transparent;
+    border-radius: 10px;
+    margin-right: 10px;
+    margin-bottom: 7px;
+    padding: 6px 16px;
+    border: 1px solid #32ffb7;
+}
+
+.Alert { 
+    color: #ff0000;
+}
+
+.login-popup {
+    z-index: 10;
+  position: absolute;
+  right: 0px;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+  padding: 16px;
+  background-color: #161414;
+  border: 1px solid #242c29;
+  border-radius: 12px;
+  color: #FFF;
+}
