@@ -56,6 +56,12 @@ app.MapProjectEndpoints();
 app.MapBlogEndpoints();
 app.MapUserEndpoints();
 
+//nodig voor lege docker bd
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<ProjectDb>().Database.Migrate();
+}
+
  await DbSeeder.Seeder(app.Services);
 
 app.Run();

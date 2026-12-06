@@ -1,0 +1,12 @@
+server {
+  listen 8080;
+  root /usr/share/nginx/html;
+
+  location / {
+    try_files $uri /index.html;
+  }
+
+  location ~ ^/(projects|Blogs|auth)(/|$) {
+    proxy_pass ${API_ORIGIN};
+  }
+}
