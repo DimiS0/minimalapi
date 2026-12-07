@@ -93,6 +93,7 @@ Vul je eigen resourcegroepnaam in:
 ```powershell
 $resourceGroup = "minimalapi-resourcegroup"
 $tag = (git rev-parse --short HEAD).Trim()
+Write-Output "Tag voor deze publicatie: $tag"
 ```
 
 Log in en meld Docker aan bij Azure Container Registry:
@@ -118,6 +119,14 @@ Werk daarna de twee Azure Container Apps bij naar die images:
 az containerapp update --name minimalapi-api --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-api:$tag
 az containerapp update --name minimalapi-web --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-web:$tag
 ```
+
+Controleer welke image tags Azure gebruikt:
+
+```powershell
+az containerapp show --name minimalapi-api --resource-group $resourceGroup --query "properties.template.containers[0].image" -o tsv
+az containerapp show --name minimalapi-web --resource-group $resourceGroup --query "properties.template.containers[0].image" -o tsv
+```
+
 ### API-verbinding en website-URL
 
 ```powershell
