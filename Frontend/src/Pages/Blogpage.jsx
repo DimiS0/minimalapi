@@ -54,7 +54,7 @@ export default function BlogPage(){
           {open && (<NieuweBlog maakBlog ={maakBlog} onClose = {() => setOpen(!open)} />)}
 
             <section className = "blog-grid">
-        {fout && <p>Blogs konden niet worden geladen</p>}
+        {fout && <p className="Alert">Blogs konden niet worden geladen er is een fout</p>}
         {gesorteerdeBlogs.map((blog) => (
             <BlogKaart key ={blog.id} blog = {blog} onVerwijderen = {verwijderen} onUpdate ={updateBlog} />
         ))}

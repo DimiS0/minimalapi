@@ -1,0 +1,35 @@
+name: CI
+
+'on':
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet restore minimalapi.slnx
+      - run: dotnet build minimalapi.slnx -c Release --no-restore
+      - run: dotnet test minimalapi.slnx -c Release --no-build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+        working-directory: Frontend
+      - run: npm run lint
+        working-directory: Frontend
+      - run: npm run build
+        working-directory: Frontend
+
+      - run: docker build -t minimalapi-api:test ./Backend
+      - run: docker build -t minimalapi-web:test ./Frontend
