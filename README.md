@@ -118,5 +118,18 @@ Werk daarna de twee Azure Container Apps bij naar die images:
 az containerapp update --name minimalapi-api --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-api:$tag
 az containerapp update --name minimalapi-web --resource-group $resourceGroup --image minimalapidimi.azurecr.io/minimalapi-web:$tag
 ```
+### API-verbinding en website-URL
+
+```powershell
+az containerapp ingress update --name minimalapi-api --resource-group $resourceGroup --allow-insecure true
+
+# Configureer de frontend om de intern bereikbare API te gebruiken.
+$apiUrl = az containerapp show --name minimalapi-api --resource-group $resourceGroup --query "properties.configuration.ingress.fqdn" -o tsv
+az containerapp update --name minimalapi-web --resource-group $resourceGroup --set-env-vars "API_ORIGIN=http://$apiUrl"
+
+# Toon de publieke URL van de website.
+$webUrl = az containerapp show --name minimalapi-web --resource-group $resourceGroup --query "properties.configuration.ingress.fqdn" -o tsv
+Write-Output "Website: https://$webUrl"
+```
 
 De tag is gebaseerd op de Git commit, zodat je kunt terugvinden welke versie je hebt gepubliceerd. database staat los van de containers.
