@@ -8,5 +8,6 @@ server {
 
   location ~ ^/(projects|Blogs|auth)(/|$) {
     proxy_pass ${API_ORIGIN};
+    proxy_ssl_server_name on;
   }
 }
