@@ -33,3 +33,51 @@ jobs:
 
       - run: docker build -t minimalapi-api:test ./Backend
       - run: docker build -t minimalapi-web:test ./Frontend
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      REGISTRY: ${{ vars.ACR_NAME }}.azurecr.io
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - run: az acr login --name "${{ vars.ACR_NAME }}"
+
+      - run: |
+          docker build -t "$REGISTRY/minimalapi-api:${{ github.sha }}" ./Backend
+          docker push "$REGISTRY/minimalapi-api:${{ github.sha }}"
+
+      - run: |
+          docker build -t "$REGISTRY/minimalapi-web:${{ github.sha }}" ./Frontend
+          docker push "$REGISTRY/minimalapi-web:${{ github.sha }}"
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      REGISTRY: ${{ vars.ACR_NAME }}.azurecr.io
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - run: az config set extension.use_dynamic_install=yes_without_prompt
+
+      - run: az containerapp update --name minimalapi-api --resource-group "${{ vars.RESOURCE_GROUP }}" --image "$REGISTRY/minimalapi-api:${{ github.sha }}"
+      - run: az containerapp update --name minimalapi-web --resource-group "${{ vars.RESOURCE_GROUP }}" --image "$REGISTRY/minimalapi-web:${{ github.sha }}"
